@@ -57,7 +57,7 @@ export class SearchModule {
         this.spinnerEl?.setAttribute('hidden', '')
         render(mainTemplate(data?.response, this.urlParameter), document.getElementById('qg-search-results__container')!)
         if (contextualNavigation) {
-          render(relatedResultsTemplate(contextualNavigation), document.getElementById('related-search__tags')!)
+          render(relatedResultsTemplate(contextualNavigation), document.getElementById('related-search__container')!)
         }
       } else {
         document.querySelector('.qg-search-results__spinner')!.remove()
