@@ -22,10 +22,10 @@ export function relatedResultsTemplate (contextualNavigation: { categories: any;
       const totalMatching = data?.response?.resultPacket?.resultsSummary?.totalMatching
       if (totalMatching > 0) {
         render(mainTemplate(data?.response, currUrlParameterMap), document.getElementById('qg-search-results__container') as HTMLBodyElement)
-        render(relatedResultsTemplate(contextualNavigation), document.getElementById('related-search__tags')!)
+        render(relatedResultsTemplate(contextualNavigation), document.getElementById('related-search__container')!)
       } else {
         render(noResultsTemplate('No results found'), document.getElementById('qg-search-results__container')!)
-        render('', document.getElementById('related-search__tags')!)
+        render('', document.getElementById('related-search__container')!)
       }
     })
   }
@@ -34,11 +34,18 @@ export function relatedResultsTemplate (contextualNavigation: { categories: any;
     const { categories } = contextualNavigation
     for (let i = 0; i < categories.length; i++) {
       if (categories[i]?.name === 'topic') {
-        return html` <section class="related-search__tags">
-            ${categories[i]?.clusters.map((item: any) =>
-              html`<a @click="${(e: RelatedSearchClick) => onRelatedSearchClick(e)}" href="${item.href}&start_rank=1" class="qg-btn btn-outline-dark m-1">${item.query}</a>`
-          )}
-        </section>`
+        return html`
+          <h2 class="h4 mt-0 pb-2 border-bottom">Related search</h2>
+          <div id="related-search__tags">
+            <section class="related-search__tags">
+              <div class="tag-list">
+                ${categories[i]?.clusters.map((item: any) =>
+                  html`<span class="tag-item tag-link tag-large"><a @click="${(e: RelatedSearchClick) => onRelatedSearchClick(e)}" href="${item.href}&start_rank=1">${item.query}</a></span>`
+              )}
+              </div>
+            </section>
+          </div>
+        `
       }
     }
   }
